@@ -1,0 +1,31 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Krikbuzz Live",
+        "subtitle": "Cricket scores and alerts",
+        "description": "Stay close to the game with Krikbuzz Live, an app built for cricket fans who want to follow the action without the clutter.\n\nSign in securely with your account and pick up where you left off. Your session is kept safe on your device, so getting back in takes seconds.\n\nTurn on notifications to stay in the loop. Alerts are designed to bring the moments that matter straight to your lock screen.\n\nThe interface is smooth and responsive, with gentle haptic feedback, fluid animations, and a polished look that feels at home on your iPhone.\n\nQuick actions on your home screen let you jump back in faster.\n\nDownload Krikbuzz Live and keep the game within reach.",
+        "keywords": [
+          "score",
+          "match",
+          "notifications",
+          "updates",
+          "sports",
+          "innings",
+          "wicket"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Krikbuzz Live",
+        "shortDescription": "Follow cricket with a fast, smooth app and timely notifications.",
+        "fullDescription": "Krikbuzz Live is made for cricket fans who want a fast, clean way to stay connected to the game. The app focuses on a smooth experience, quick sign-in, and notifications that keep you informed.\n\nSign in securely with your account. Your session is stored safely on the device, so you can return to the app without repeating the process each time.\n\nTurn on notifications to receive alerts directly on your phone. It is a simple way to keep up with matches while you are busy with other things.\n\nThe interface is built for comfort. Fluid animations, gentle haptic feedback, and gradient visuals give it a modern feel, and the layout adapts neatly to different screen sizes.\n\nLong-press the launcher icon to use quick actions and get back to what you need faster.\n\nIf you follow cricket and want a responsive companion for match days, install it and enjoy a smoother way to stay in touch with the sport."
+      }
+    }
+  }
+}
