@@ -15,6 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,6 +33,9 @@ public class MatchSimulatorService {
     private final AiService aiService;
     private final MatchWebSocketHandler webSocketHandler;
     private final Random random = new Random();
+
+    @Value("${app.simulator.enabled:true}")
+    private boolean simulatorEnabled = true;
 
     public MatchSimulatorService(
         MatchStateRepository matchStateRepository,
@@ -66,6 +70,9 @@ public class MatchSimulatorService {
     @Scheduled(fixedRateString = "${app.simulator.interval-ms:3000}", initialDelay = 3000)
     @Transactional
     public synchronized void simulateNextBall() {
+        if (!simulatorEnabled) {
+            return;
+        }
         simulateNextBallForMatch("demo");
     }
 

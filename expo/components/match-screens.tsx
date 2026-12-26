@@ -107,6 +107,7 @@ function TopBar() {
 export function MatchesScreen() {
   const { width } = useWindowDimensions();
   const isWide = width >= 768;
+  const isDesktop = width >= 1180;
   const { match, deliveries, loading, connected, backendError, refreshAll } = useKrikbuzz();
   const lastSix = deliveries.slice(0, 6).reverse();
   const completed = match ? isMatchCompleted(match) : false;
@@ -126,15 +127,16 @@ export function MatchesScreen() {
       ) : !match ? (
         <EmptyStateCard title="No live match available" detail="Tap Retry above once the Spring Boot backend is running." />
       ) : (
-        <>
-          <View className={isWide ? "mb-6 flex-row gap-4" : "mb-6 gap-4"}>
-            <LinearGradient
-              colors={["#132436", "#0b1622"]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={{ borderRadius: 20, padding: 20, flex: isWide ? 1.4 : undefined }}
-              className="border border-border"
-            >
+        <View className={isDesktop ? "flex-row items-start gap-6" : "gap-0"}>
+          <View style={isDesktop ? { flex: 1.35, minWidth: 0 } : { width: "100%" }}>
+            <View className={isWide && !isDesktop ? "mb-6 flex-row gap-4" : "mb-6 gap-4"}>
+              <LinearGradient
+                colors={["#132436", "#0b1622"]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={{ borderRadius: 20, padding: 20, flex: isWide && !isDesktop ? 1.4 : undefined }}
+                className="border border-border"
+              >
               <View className="mb-4 flex-row items-center justify-between">
                 {completed ? (
                   <View className="flex-row items-center gap-2 rounded-control bg-primary/15 px-3 py-1.5">
@@ -213,8 +215,8 @@ export function MatchesScreen() {
               </View>
             </LinearGradient>
 
-            <View style={{ flex: isWide ? 1 : undefined }} className="gap-3">
-              <View className="rounded-card border border-border bg-card p-4">
+            <View style={{ flex: isWide && !isDesktop ? 1 : undefined }} className={isDesktop ? "flex-row gap-4" : "gap-3"}>
+              <View style={isDesktop ? { flex: 1.2, minWidth: 0 } : undefined} className="rounded-card border border-border bg-card p-4">
                 <Text className="mb-3 text-[11px] font-bold tracking-[1px] text-muted-foreground">AT THE CREASE</Text>
                 <View className="mb-2 flex-row items-center justify-between">
                   <Text className="text-[14px] font-bold text-primary">{match.strikerName} *</Text>
@@ -235,7 +237,7 @@ export function MatchesScreen() {
                 </View>
               </View>
 
-              <View className="flex-row gap-3">
+              <View style={isDesktop ? { flex: 1, minWidth: 0 } : undefined} className="flex-row gap-3">
                 <View className="flex-1 rounded-card border border-border bg-card p-4">
                   <Text className="text-[11px] font-bold tracking-[1px] text-muted-foreground">PARTNERSHIP</Text>
                   <Text className="mt-2 text-[24px] font-extrabold tabular-nums text-foreground">
@@ -259,8 +261,9 @@ export function MatchesScreen() {
               </View>
             </View>
           </View>
+          </View>
 
-          <View className="mb-8">
+          <View style={isDesktop ? { flex: 1, minWidth: 0 } : { width: "100%" }} className="mb-8">
             <SectionTitle
               title="Ball-by-ball timeline"
               trailing={<Text className="text-[12px] font-semibold text-muted-foreground">Seq #{match.lastSeq}</Text>}
@@ -284,7 +287,7 @@ export function MatchesScreen() {
               </View>
             )}
           </View>
-        </>
+        </View>
       )}
     </ScreenScroll>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { Animated, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { Animated, Platform, Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SymbolView, type SFSymbol } from "expo-symbols";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -8,19 +8,28 @@ import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
 
 export function ScreenScroll({ children }: { children: ReactNode }) {
+  const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const tabClearance = useTabBarClearance();
   const paddingTop = Platform.OS === "ios" ? 16 : insets.top + 16;
   const paddingBottom = Platform.OS === "web" ? tabClearance + 36 : 36;
+  const paddingHorizontal = width >= 1024 ? 32 : width >= 640 ? 24 : 16;
 
   return (
     <ScrollView
       className="flex-1 bg-background"
-      contentContainerStyle={{ paddingTop, paddingHorizontal: 18, paddingBottom, alignItems: "center" }}
+      style={Platform.OS === "web" ? ({ width: "100%", minHeight: "100vh" } as object) : undefined}
+      contentContainerStyle={{
+        width: "100%",
+        flexGrow: 1,
+        paddingTop,
+        paddingHorizontal,
+        paddingBottom,
+      }}
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
     >
-      <View style={{ width: "100%", maxWidth: 960 }}>{children}</View>
+      <View style={{ width: "100%", flex: 1 }}>{children}</View>
     </ScrollView>
   );
 }
